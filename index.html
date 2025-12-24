@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnecQ • Watch Video</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta property="og:title" content="ConnecQ Video">
+    <meta property="og:description" content="Watch amazing videos on ConnecQ">
+    <meta property="og:image" content="https://connecq.page.link/og-image.jpg">
+    <meta property="og:url" content="https://connecq-video.vercel.app">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+    <!-- Background Noise Pattern -->
+    <div class="noise-bg"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="logo">
+                <i class="fas fa-play"></i>
+            </div>
+            <div class="loading-text">
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+            </div>
+            <p class="loading-subtitle">Loading video...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-play"></i>
+                    <span>ConnecQ</span>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="shareHeaderBtn">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="video-section">
+                <!-- Video Player -->
+                <div class="video-container">
+                    <video id="videoPlayer" class="video-player" controls playsinline>
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls-overlay">
+                        <button class="play-pause-btn" id="playPauseBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Info Sidebar -->
+                <div class="video-sidebar">
+                    <!-- Uploader Info -->
+                    <div class="uploader-info" id="uploaderInfo">
+                        <div class="uploader-avatar">
+                            <img id="profilePic" src="" alt="Profile" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=connecq'">
+                        </div>
+                        <div class="uploader-details">
+                            <h3 id="username" class="username">@username</h3>
+                            <p class="upload-time" id="uploadTime">Just now</p>
+                        </div>
+                        <button class="follow-btn" id="followBtn">
+                            <i class="fas fa-plus"></i> Follow
+                        </button>
+                    </div>
+
+                    <!-- Video Caption -->
+                    <div class="caption-section">
+                        <p class="caption" id="caption">Video caption will appear here...</p>
+                    </div>
+
+                    <!-- Video Stats -->
+                    <div class="stats-section">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-count" id="likesCount">0</span>
+                                <span class="stat-label">Likes</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-count" id="commentsCount">0</span>
+                                <span class="stat-label">Comments</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-share"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-count" id="sharesCount">0</span>
+                                <span class="stat-label">Shares</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="action-btn like-btn" id="likeBtn">
+                            <div class="action-icon">
+                                <i class="far fa-heart"></i>
+                            </div>
+                            <span class="action-text">Like</span>
+                        </button>
+                        <button class="action-btn comment-btn" id="commentBtn">
+                            <div class="action-icon">
+                                <i class="far fa-comment"></i>
+                            </div>
+                            <span class="action-text">Comment</span>
+                        </button>
+                        <button class="action-btn share-btn" id="shareActionBtn">
+                            <div class="action-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <span class="action-text">Share</span>
+                        </button>
+                        <button class="action-btn save-btn" id="saveBtn">
+                            <div class="action-icon">
+                                <i class="far fa-bookmark"></i>
+                            </div>
+                            <span class="action-text">Save</span>
+                        </button>
+                    </div>
+
+                    <!-- Share Options -->
+                    <div class="share-options" id="shareOptions" style="display: none;">
+                        <h4>Share this video</h4>
+                        <div class="share-platforms">
+                            <button class="platform-btn whatsapp" data-platform="whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                            <button class="platform-btn instagram" data-platform="instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </button>
+                            <button class="platform-btn twitter" data-platform="twitter">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </button>
+                            <button class="platform-btn copy" data-platform="copy">
+                                <i class="fas fa-copy"></i>
+                                <span>Copy Link</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comments Preview -->
+                    <div class="comments-preview" id="commentsPreview">
+                        <div class="comments-header">
+                            <h4>Comments</h4>
+                            <span class="comments-count" id="previewCommentsCount">0</span>
+                        </div>
+                        <div class="comments-list" id="commentsList">
+                            <!-- Comments will be loaded here -->
+                        </div>
+                        <button class="view-all-comments" id="viewAllComments">
+                            View all comments <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Videos Section -->
+            <div class="related-videos" id="relatedVideos">
+                <h3>More Videos</h3>
+                <div class="videos-grid" id="videosGrid">
+                    <!-- Related videos will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="app-download">
+                    <h4>Get the ConnecQ App</h4>
+                    <div class="download-buttons">
+                        <button class="store-btn app-store">
+                            <i class="fab fa-apple"></i>
+                            <div class="store-text">
+                                <span>Download on the</span>
+                                <span class="store-name">App Store</span>
+                            </div>
+                        </button>
+                        <button class="store-btn google-play">
+                            <i class="fab fa-google-play"></i>
+                            <div class="store-text">
+                                <span>Get it on</span>
+                                <span class="store-name">Google Play</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <p class="copyright">© 2024 ConnecQ. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
